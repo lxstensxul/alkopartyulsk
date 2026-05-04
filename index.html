@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>АлкоГексагон Ульяновска: Артём, Глеб, Денис, Егор, Саня, Гера</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            color: #e0e0e0;
+            min-height: 100vh;
+            padding: 2rem 1rem;
+        }
+
+        .glass-card {
+            background: rgba(20, 20, 40, 0.75);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 3.5rem;
+            box-shadow: 0 30px 50px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 255, 255, 0.1);
+            padding: 2.5rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto 3rem;
+            width: 100%;
+            transition: all 0.3s ease;
+        }
+
+        h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 0.25rem;
+            background: linear-gradient(to right, #f7971e, #ffd200);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.5px;
+        }
+
+        .subtitle {
+            text-align: center;
+            font-size: 1.1rem;
+            font-weight: 400;
+            color: #b0b0c0;
+            margin-bottom: 2.5rem;
+            letter-spacing: 0.5px;
+        }
+
+        .hero-image {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 2.5rem;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .hero-image img {
+            max-width: 45%;
+            height: auto;
+            border-radius: 2.5rem;
+            box-shadow: 0 25px 40px rgba(0, 0, 0, 0.6), 0 0 0 2px rgba(255, 215, 0, 0.4);
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+            background: #1a1a2e;
+            object-fit: cover;
+        }
+
+        .hero-image img:hover {
+            transform: scale(1.03);
+            box-shadow: 0 30px 50px rgba(255, 215, 0, 0.5), 0 0 0 3px rgba(255, 215, 0, 0.7);
+        }
+
+        .profiles {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.8rem;
+            margin-bottom: 3rem;
+        }
+
+        .profile {
+            background: rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 2.5rem;
+            padding: 2rem 1.5rem;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            transition: all 0.35s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .profile:hover {
+            background: rgba(255, 255, 255, 0.12);
+            border-color: rgba(255, 215, 0, 0.5);
+            transform: translateY(-8px);
+            box-shadow: 0 20px 35px rgba(0, 0, 0, 0.6);
+        }
+
+        .profile-icon {
+            font-size: 3.5rem;
+            margin-bottom: 0.75rem;
+            background: linear-gradient(135deg, #f7971e, #ffd200);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .profile h2 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 0.3rem;
+            color: #fff;
+        }
+
+        .age {
+            font-weight: 600;
+            font-size: 1rem;
+            color: #ffd200;
+            margin-bottom: 1.2rem;
+            background: rgba(255, 215, 0, 0.15);
+            display: inline-block;
+            padding: 0.2rem 1.2rem;
+            border-radius: 2rem;
+        }
+
+        .bio-text {
+            font-size: 0.9rem;
+            line-height: 1.6;
+            color: #cfcfdf;
+            margin-bottom: 1.5rem;
+            text-align: left;
+            width: 100%;
+        }
+
+        .highlight {
+            color: #ffb347;
+            font-weight: 600;
+        }
+
+        .fact-box {
+            background: rgba(0, 0, 0, 0.4);
+            border-radius: 1.8rem;
+            padding: 0.8rem 1rem;
+            margin-top: 0.5rem;
+            width: 100%;
+            border-left: 4px solid #f7971e;
+            font-size: 0.85rem;
+            text-align: left;
+        }
+
+        .fact-box i {
+            color: #ffd200;
+            margin-right: 0.4rem;
+        }
+
+        .denis-photo {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #f7971e;
+            box-shadow: 0 0 20px rgba(255, 165, 0, 0.5);
+            margin-bottom: 1rem;
+        }
+
+        .avatar-placeholder {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: #2a2a4a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+            border: 3px solid #f7971e;
+            box-shadow: 0 0 20px rgba(255, 165, 0, 0.5);
+            position: relative;
+        }
+
+        .crossed-eyes {
+            display: flex;
+            gap: 15px;
+            font-size: 2rem;
+            color: #fff;
+        }
+        .crossed-eyes i:first-child {
+            transform: rotate(20deg);
+        }
+        .crossed-eyes i:last-child {
+            transform: rotate(-20deg);
+        }
+
+        .section-title {
+            font-size: 2.2rem;
+            font-weight: 700;
+            text-align: center;
+            margin: 2.5rem 0 1.5rem;
+            background: linear-gradient(to right, #f7971e, #ffd200);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .detail-card {
+            background: rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 2rem;
+            padding: 1.8rem;
+            margin-bottom: 1.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .detail-card h3 {
+            font-size: 1.6rem;
+            margin-bottom: 1rem;
+            color: #ffd200;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .detail-card p {
+            color: #cfcfdf;
+            line-height: 1.7;
+            margin-bottom: 1rem;
+        }
+
+        .joint-story {
+            background: rgba(255, 165, 0, 0.08);
+            border-left: 5px solid #f7971e;
+            padding: 1.5rem 2rem;
+            border-radius: 2rem;
+            margin: 1.8rem 0;
+        }
+
+        .joint-story i {
+            color: #ffd200;
+        }
+
+        .quote-of-the-day {
+            background: linear-gradient(105deg, rgba(255, 165, 0, 0.25), rgba(255, 215, 0, 0.1));
+            border-radius: 2.5rem;
+            padding: 1.8rem 2rem;
+            margin: 2rem 0;
+            text-align: center;
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 200, 0, 0.35);
+            font-style: italic;
+            font-weight: 500;
+            font-size: 1.2rem;
+        }
+
+        .crack-section {
+            background: rgba(220, 20, 60, 0.2);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 80, 80, 0.5);
+            border-radius: 2.5rem;
+            padding: 1.5rem 2rem;
+            margin-top: 1.8rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1.2rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-note {
+            text-align: center;
+            margin-top: 3rem;
+            font-size: 0.9rem;
+            color: #7b7b9a;
+        }
+
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+            .glass-card {
+                padding: 1.5rem 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="glass-card">
+        <h1>АРТЁМ, ГЛЕБ, ДЕНИС, ЕГОР, САНЯ, ГЕРА</h1>
+        <div class="subtitle">
+            <i class="fas fa-map-pin"></i> Ульяновск • алко-гексагон абсолютного дна
+        </div>
+
+        <!-- Фото -->
+        <div class="hero-image">
+            <img src="https://i.ibb.co/3Y0YfCqs/2026-05-04-191652947.png" alt="Артём и Глеб" loading="lazy" title="Два столпа алкогольной культуры">
+            <img src="https://i.ibb.co/BHwDMFNf/2026-05-04-192547809.png" alt="Денис Любятинский" loading="lazy" title="Косоглазый свидетель всех краж">
+        </div>
+
+        <!-- Профили (6 карточек) -->
+        <div class="profiles">
+            <!-- Артём -->
+            <div class="profile">
+                <div class="profile-icon"><i class="fas fa-guitar"></i></div>
+                <h2>Артём</h2>
+                <div class="age">19 лет</div>
+                <div class="bio-text">
+                    <p><span class="highlight">Левая сторона фото.</span> Музыкант-неудачник, чей трек «Щас бахнет» уже 9 лет не может выстрелить. Соседи слушают его демки, чтобы заглушить собственные мысли.</p>
+                    <p>Пишет биты на синтезаторе с помойки, автотюн — его религия. Готовит альбом «Похмельная соната» пятый год. Девушки у него нет, потому что любая мелодия заканчивается фразой «да это же какофония».</p>
+                </div>
+                <div class="fact-box"><i class="fas fa-wine-bottle"></i> <strong>Факт:</strong> Различает «Жигулёвское» и «Балтику» по звону открываемой банки.</div>
+            </div>
+
+            <!-- Глеб -->
+            <div class="profile">
+                <div class="profile-icon"><i class="fas fa-store"></i></div>
+                <h2>Глеб</h2>
+                <div class="age">26 лет</div>
+                <div class="bio-text">
+                    <p><span class="highlight">Правая сторона фото.</span> Сотрудник «КБ», мастер акционных водок и стеклоочистителей. Его карьера взлетела — теперь у него ключи от подсобки.</p>
+                    <p>Личная жизнь: встречается с Артёмом (официально), но изменяет ему с кассовым аппаратом. Говорит, что только аппарат понимает его без слов.</p>
+                </div>
+                <div class="fact-box"><i class="fas fa-beer-mug-empty"></i> <strong>Факт:</strong> Считает скидку быстрее кассира и продаст душу за просроченный «Клинское».</div>
+            </div>
+
+            <!-- Денис -->
+            <div class="profile">
+                <img src="https://i.ibb.co/BHwDMFNf/2026-05-04-192547809.png" alt="Денис Любятинский" class="denis-photo" loading="lazy">
+                <h2>Денис</h2>
+                <div class="age">16 лет (выглядит на 40)</div>
+                <div class="bio-text">
+                    <p><span class="highlight">Любятинский Денис.</span> Косоглазый гений, подрабатывает живой камерой в «КБ» — охватывает взглядом оба конца магазина. Его глаза смотрят в прошлое и будущее одновременно, но оба показывают одно и то же: пустоту.</p>
+                    <p>Девушка бросила его, сказав, что не может понять, смотрит он на неё или на соседний стеллаж. Кот сбежал, приняв его косоглазие за агрессию. Диплом просрочен – школу он окончил с трудом, потому что списывал сразу с двух тетрадей и получал абракадабру.</p>
+                </div>
+                <div class="fact-box"><i class="fas fa-eye"></i> <strong>Факт:</strong> Смотрит порно и футбол без второго монитора. Оба зрелища его разочаровывают.</div>
+            </div>
+
+            <!-- Егор Кислос -->
+            <div class="profile">
+                <div class="profile-icon"><i class="fas fa-smoking"></i></div>
+                <h2>Егор</h2>
+                <div class="age">19 лет</div>
+                <div class="bio-text">
+                    <p><span class="highlight">Кислос Егор.</span> Главный нытик-злодей. Девушка бросила его, сказав: «Ты даже вейпишь безвкусно». Он устроился в вейп-шоп «Параша», где продаёт жидкости с ароматом разбитых надежд и просроченный никотин.</p>
+                    <p>Личная жизнь: после расставания он завёл Telegram-канал «Грустный пар», где ежедневно поёт о том, как несправедлив мир. Подписчики: два бота, мама (лайкает из жалости) и бывшая, которая заходит поржать.</p>
+                </div>
+                <div class="fact-box"><i class="fas fa-cloud-rain"></i> <strong>Факт:</strong> Его вейп вздыхает громче, чем он сам. Грустные посты набирают 0 лайков, зато 100% прочтений от мамы.</div>
+            </div>
+
+            <!-- Саня -->
+            <div class="profile">
+                <div class="avatar-placeholder">
+                    <div class="crossed-eyes">
+                        <i class="fas fa-eye"></i>
+                        <i class="fas fa-eye"></i>
+                    </div>
+                </div>
+                <h2>Саня</h2>
+                <div class="age">22 года</div>
+                <div class="bio-text">
+                    <p><span class="highlight">Саня Косой.</span> Страдает той же болезнью, что и Денис — глаза смотрят в разные стороны, но мозг всё равно в одну: в никуда. Работает в «КБ» рядом с Глебом.</p>
+                    <p>Заплатил Глебу 10 000 рублей, чтобы тот подменил его на смене. Ушёл пораньше ради тёлки, которая перед этим бросила его, наебав на деньги, и видела, как он пьяный ссал прямо перед ней. Саня до сих пор думает, что это был романтик-жест.</p>
+                </div>
+                <div class="fact-box"><i class="fas fa-money-bill-wave"></i> <strong>Факт:</strong> Единственный, кто платит деньги, чтобы тебя бросили дважды. Глаза косят, мозги тоже.</div>
+            </div>
+
+            <!-- Гера -->
+            <div class="profile">
+                <div class="profile-icon"><i class="fas fa-person-military-rifle"></i></div>
+                <h2>Гера</h2>
+                <div class="age">20 лет</div>
+                <div class="bio-text">
+                    <p><span class="highlight">Гера Военный.</span> Сейчас служит в армии, но вместо подвигов моет полы языком. Сержант сказал: «Твой язык — единственная швабра, которой я доверяю». Гера принял это как комплимент.</p>
+                    <p>Личная жизнь: до армии была девушка, но она ушла, узнав, что его главный навык — вылизывание. В части он мечтает о чистоте и пишет письма ребятам, умоляя прислать моющее средство.</p>
+                </div>
+                <div class="fact-box"><i class="fas fa-broom"></i> <strong>Факт:</strong> Чистота пола 10/10, самооценка 0/10. Мечтает о вкусной грязи.</div>
+            </div>
+        </div>
+
+        <!-- Личная жизнь каждого (развёрнуто) -->
+        <div class="section-title"><i class="fas fa-heart-broken"></i> Личная жизнь (если это можно так назвать)</div>
+
+        <div class="detail-card">
+            <h3><i class="fas fa-guitar"></i> Артём — роман с минорным ладом</h3>
+            <p>Артём потерял невинность в 17 лет с синтезатором, и с тех пор его главная любовь — клавиши. Глеб пытается быть его музой, но Артём каждый раз говорит: «Ты не в тональности». Их свидания проходят в подсобке «КБ» под аккомпанемент кассового аппарата. Артём пишет Глебу серенады, но тот засыпает на втором аккорде. Детей у них не планируется — Артём считает, что ребёнок собьёт ему ритм.</p>
+        </div>
+
+        <div class="detail-card">
+            <h3><i class="fas fa-store"></i> Глеб — бизнесмен и донжуан</h3>
+            <p>Глеб любит деньги, водку и Артёма. Именно в таком порядке. Он часто говорит: «Бабок нет — любви нет». За 10 тысяч рублей он готов подменить любого коллегу, даже если это его лучший друг. С Артёмом они познакомились на акции «Три бутылки по цене двух» и с тех пор не расстаются. Глеб утверждает, что анальная трещина — профессиональная травма грузчика, но все знают правду.</p>
+        </div>
+
+        <div class="detail-card">
+            <h3><i class="fas fa-eye"></i> Денис — двойное видение одиночества</h3>
+            <p>Денис пытался встречаться с девушкой, но она ушла, потому что не понимала, целует он её или манекен. Теперь он мечтает найти такую же косоглазую спутницу, чтобы смотреть друг на друга и видеть четырёх людей. В «КБ» его ценят: он единственный, кто может следить за двумя кассами одновременно. В свободное время он пытается смотреть фильмы, но всегда путает субтитры с картинкой.</p>
+        </div>
+
+        <div class="detail-card">
+            <h3><i class="fas fa-smoking"></i> Егор — король нытья</h3>
+            <p>Егор после расставания поклялся больше никогда не любить, а только страдать. Его девушка ушла к бармену, который хотя бы не пах клубничным шмурдяком. Теперь Егор вымещает злость на покупателях, советуя им жидкости «Слезы бывшего» и «Разбитое сердце». Его канал в телеграме — это сборник цитат вроде «Зачем ты ушла, если даже пар выдыхается». Саня иногда заходит в канал и пишет «согласен», ещё сильнее беся Егора.</p>
+        </div>
+
+        <div class="detail-card">
+            <h3><i class="fas fa-eye"></i> Саня — дважды обманутый дурак</h3>
+            <p>Саня заплатил Глебу 10 000 рублей, чтобы уйти со смены и помчаться к тёлке, которая ранее кинула его на деньги и при свидетелях видела его пьяное мочеиспускание. Он вез ей цветы, но она открыла дверь и сказала: «Опять ты? Я думала, ты обоссался и умер». Саня до сих пор ждёт ответного сообщения. Теперь он работает в «КБ» и каждый раз, видя Глеба, вспоминает о своей глупости. А глаза его косят так сильно, что он иногда путает покупателя с охранником.</p>
+        </div>
+
+        <div class="detail-card">
+            <h3><i class="fas fa-person-military-rifle"></i> Гера — армейский Золушок</h3>
+            <p>Гера познакомился с девушкой ещё до армии, но она ушла, когда поняла, что его главный талант — оттирать пятна. Теперь он служит и каждый день вылизывает казарму. Сослуживцы его уважают, потому что пол блестит как зеркало, а Гера ещё и языком может проверить качество. Он мечтает о дембеле и открытии клининга «Язык Родины». Единственная любовь в его жизни сейчас — это швабра.</p>
+        </div>
+
+        <!-- Совместная жизнь -->
+        <div class="section-title"><i class="fas fa-users"></i> Совместная жизнь: алко-гексагон в действии</div>
+
+        <div class="joint-story">
+            <p><i class="fas fa-beer"></i> <strong>Пятница в «КБ»:</strong> Каждую пятницу все шестеро собираются в подсобке магазина, который Глеб называет «офисом». Артём приносит синтезатор, но играет на нём только «Мурку». Денис и Саня садятся напротив друг друга и пытаются вести диалог, но каждый думает, что собеседник смотрит в стену. Егор парит свои смеси и жалуется, что пар уходит, как и его бывшая. Гера, если в увольнительной, драит пол в подсобке языком до блеска, чтобы «было как в казарме».</p>
+            <p><i class="fas fa-wine-bottle"></i> <strong>Акция «Три по цене двух»:</strong> Когда в магазине акция, Глеб зовёт всех. Саня платит за всех, потому что Глеб напоминает ему про те самые 10 тысяч. Денис в это время следит, чтобы никто не украл, но из-за косоглазия часто ловит невиновных. Егор пытается продать покупателям жидкость «Похмельный рассвет», но те шарахаются. Артём же просто пьёт и говорит, что это для вдохновения.</p>
+            <p><i class="fas fa-skull"></i> <strong>Медицинские приключения:</strong> Однажды все шестеро пошли к проктологу, потому что трещины стали невыносимыми. Денис и Саня записывались одновременно, но из-за косых глаз попали в разные кабинеты. Егор попытался вылечиться вейпом, вставив шланг не туда – теперь у него ожог и новый материал для грустных постов. Гера предложил вылизать раны, но его остановили. Проктолог сказал: «Вы, ребята, живая энциклопедия анальных травм». Теперь они ходят к нему по скидке.</p>
+        </div>
+
+        <div class="quote-of-the-day">
+            <i class="fas fa-quote-left"></i> 
+            «Мы не пьём — мы просто запиваем боль существования. Егор это выпаривает, Саня ссал, а Гера вылизывает на плацу. Денис всё это видит в двойном экземпляре.»
+            <i class="fas fa-quote-right"></i><br>
+            <span style="font-size: 0.9rem; font-weight: 400;">— народная мудрость Ульяновска</span>
+        </div>
+
+        <div class="crack-section">
+            <i class="fas fa-skull"></i>
+            <span>⚠️ Проктолог Ульяновска официально заявил: шесть анальных трещин — это уже не рекорд, а эпидемия. Егор пробовал лечить вейпом, Гера — вылизыванием, Саня просто заплакал и снова обмочился.</span>
+            <i class="fas fa-skull"></i>
+        </div>
+
+        <div class="footer-note">
+            <i class="far fa-copyright"></i> 2025 АлкоБиография. Все персонажи вымышлены, но их страдания реальны.<br>
+            Пейте меньше, а если служите — берегите язык.
+        </div>
+    </div>
+</body>
+</html>
